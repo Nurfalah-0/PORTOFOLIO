@@ -10,12 +10,6 @@ const currentYear = new Date().getFullYear()
           <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
             Portfolio · Full-Stack Web Developer
           </p>
-          <a
-            href="#top"
-            class="mt-4 block max-w-xl text-3xl font-semibold leading-tight tracking-tight transition-colors duration-150 ease-out hover:text-accent sm:text-4xl"
-          >
-            Portofolio
-          </a>
           <p class="mt-2 text-sm text-muted">Full-Stack Web Developer</p>
         </div>
 
@@ -64,6 +58,7 @@ const currentYear = new Date().getFullYear()
       </div>
 
       <div class="flex flex-col gap-2 border-t border-line py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; {{ currentYear }} Portofolio</p>
         <p class="font-mono text-[10px] uppercase tracking-[0.08em]">Vue 3 · Laravel · FastAPI</p>
       </div>
     </div>
