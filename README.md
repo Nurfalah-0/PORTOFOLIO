@@ -18,7 +18,7 @@ Starter monorepo untuk portofolio pribadi. Frontend adalah SPA Vue 3/Vite yang d
 │   ├── main.py              # FastAPI app dan endpoint /api/*
 │   ├── .env.example
 │   └── requirements.txt
-└── vercel.json              # Layanan Vercel dan routing frontend/API
+└── vercel.json              # Build Vercel dan routing frontend/API
 ```
 
 Komponen Vue memakai Composition API. `PROJECTS_DATA` di `backend/main.py` berisi empat repo GitHub yang dikurasi. Data disajikan dari API tanpa GitHub token atau permintaan dinamis ke GitHub saat halaman dibuka. Untuk menambah proyek, isi judul, deskripsi faktual, konteks, kategori, stack, dan URL; tambahkan URL demo hanya bila tersedia. Filter kategori yang tampil mengikuti proyek saat ini (`web`); endpoint juga tetap menerima kategori `backend` dan `infrastructure` untuk proyek mendatang. Filter `featured` tersedia pada endpoint. CORS hanya mengizinkan origin yang tercantum di `ALLOWED_ORIGINS`.
@@ -66,10 +66,10 @@ Vite meneruskan `/api` ke `http://localhost:8000` saat pengembangan. Contoh loka
 
 ### Deploy ke Vercel
 
-Impor repo ke Vercel dengan **Root Directory** di root repo agar konfigurasi multi-service pada `vercel.json` digunakan. Deploy ini menjalankan dua layanan di satu project dan domain:
+Impor repo ke Vercel dengan **Root Directory** di root repo agar konfigurasi build pada `vercel.json` digunakan. Deploy ini menjalankan dua build di satu project dan domain:
 
-- `frontend` memakai Vite dan menerima trafik publik pada `/` (termasuk fallback SPA Vue Router).
-- `backend` memakai FastAPI dan menerima trafik publik pada `/api/*`.
+- Build frontend memakai Vite dan menerima trafik publik pada `/` (termasuk fallback SPA Vue Router).
+- Build backend memakai FastAPI dan menerima trafik publik pada `/api/*`.
 
 Rewrite API mempertahankan path `/api`, sesuai route FastAPI (`/api/health`, `/api/projects`, dan `/api/contact`). Frontend menggunakan URL relatif `/api`, jadi tidak perlu URL backend terpisah atau environment variable tambahan di Vercel. Untuk lokal, Vite meneruskan `/api` ke `http://localhost:8000`.
 
