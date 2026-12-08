@@ -19,7 +19,9 @@ allowed_origins = [
     origin.strip().rstrip("/")
     for origin in os.getenv(
         "ALLOWED_ORIGINS",
-        "http://localhost:5173,http://localhost:3000",
+        "http://localhost:5173,http://localhost:3000,"
+        "https://frontend-eight-ebon-96.vercel.app,"
+        "https://backend-zeta-khaki-61.vercel.app",
     ).split(",")
     if origin.strip()
 ]
@@ -112,6 +114,17 @@ PROJECTS_DATA = [
         "github_url": "https://github.com/Nurfalah-0/school-web",
     },
 ]
+
+
+@app.get("/")
+async def api_root():
+    return {
+        "name": "Portfolio API",
+        "status": "ok",
+        "health": "/api/health",
+        "projects": "/api/projects",
+        "docs": "/docs",
+    }
 
 
 @app.get("/api/health")

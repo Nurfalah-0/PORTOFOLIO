@@ -71,15 +71,15 @@ Impor repo ke Vercel dengan **Root Directory** di root repo agar konfigurasi bui
 - Build frontend memakai Vite dan menerima trafik publik pada `/` (termasuk fallback SPA Vue Router).
 - Build backend memakai FastAPI dan menerima trafik publik pada `/api/*`.
 
-Rewrite API mempertahankan path `/api`, sesuai route FastAPI (`/api/health`, `/api/projects`, dan `/api/contact`). Frontend menggunakan URL relatif `/api`, jadi tidak perlu URL backend terpisah atau environment variable tambahan di Vercel. Untuk lokal, Vite meneruskan `/api` ke `http://localhost:8000`.
+Rewrite API mempertahankan path `/api`, sesuai route FastAPI (`/api/health`, `/api/projects`, dan `/api/contact`). Untuk konfigurasi dua project Vercel, atur `VITE_API_BASE_URL` pada project frontend ke URL backend publik, misalnya `https://backend-zeta-khaki-61.vercel.app/api`. Untuk lokal, Vite meneruskan `/api` ke `http://localhost:8000`.
 
 Jika mengubah URL API melalui environment variable, atur sebelum build:
 
 ```text
-VITE_API_BASE_URL=/api
+VITE_API_BASE_URL=https://backend-zeta-khaki-61.vercel.app/api
 ```
 
-Tidak ada binding antar-service saat ini: frontend memanggil path API publik dari browser, sedangkan backend tidak memanggil frontend. Request `/api` dan halaman frontend berasal dari domain yang sama sehingga tidak memerlukan konfigurasi CORS untuk alur ini. Nilai `VITE_*` masuk ke bundle browser dan harus dianggap publik; simpan token, kredensial database, maupun secret lain hanya di environment backend.
+Nilai `VITE_*` masuk ke bundle browser dan harus dianggap publik. Simpan token, kredensial database, maupun secret lain hanya di environment backend. Untuk project terpisah, atur `ALLOWED_ORIGINS` pada backend agar mencakup domain frontend produksi.
 
 ## Peningkatan berikutnya
 
