@@ -59,7 +59,6 @@ const currentYear = new Date().getFullYear()
 
       <div class="flex flex-col gap-2 border-t border-line py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {{ currentYear }} Portofolio</p>
-        <p class="font-mono text-[10px] uppercase tracking-[0.08em]">Vue 3 · Laravel · FastAPI</p>
       </div>
     </div>
   </footer>
