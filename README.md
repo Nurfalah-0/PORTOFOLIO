@@ -18,7 +18,7 @@ Starter monorepo untuk portofolio pribadi. Frontend adalah SPA Vue 3/Vite yang d
 │   ├── main.py              # FastAPI app dan endpoint /api/*
 │   ├── .env.example
 │   └── requirements.txt
-└── vercel.json              # Build frontend dan fallback SPA
+└── vercel.json              # Layanan Vercel dan routing frontend/API
 ```
 
 Komponen Vue memakai Composition API. `PROJECTS_DATA` di `backend/main.py` berisi empat repo GitHub yang dikurasi. Data disajikan dari API tanpa GitHub token atau permintaan dinamis ke GitHub saat halaman dibuka. Untuk menambah proyek, isi judul, deskripsi faktual, konteks, kategori, stack, dan URL; tambahkan URL demo hanya bila tersedia. Filter kategori yang tampil mengikuti proyek saat ini (`web`); endpoint juga tetap menerima kategori `backend` dan `infrastructure` untuk proyek mendatang. Filter `featured` tersedia pada endpoint. CORS hanya mengizinkan origin yang tercantum di `ALLOWED_ORIGINS`.
@@ -64,29 +64,22 @@ Vite meneruskan `/api` ke `http://localhost:8000` saat pengembangan. Contoh loka
 
 ## Deploy
 
-### 1. Deploy backend FastAPI
+### Deploy ke Vercel
 
-Deploy folder `backend` sebagai layanan Python/ASGI di Render, Railway, Fly.io, atau host backend lain. Contoh konfigurasi:
+Impor repo ke Vercel dengan **Root Directory** di root repo agar konfigurasi multi-service pada `vercel.json` digunakan. Deploy ini menjalankan dua layanan di satu project dan domain:
 
-- Build/install: `pip install -r requirements.txt`
-- Start: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- Environment: `ALLOWED_ORIGINS=https://<domain-frontend-vercel>`
+- `frontend` memakai Vite dan menerima trafik publik pada `/` (termasuk fallback SPA Vue Router).
+- `backend` memakai FastAPI dan menerima trafik publik pada `/api/*`.
 
-Tambahkan domain produksi, preview, dan domain kustom yang benar-benar digunakan sebagai daftar origin koma-terpisah. Origin adalah skema + hostname + port (jangan tambahkan path `/api`). Batasi ke origin tepercaya; jangan gunakan `*`.
+Rewrite API mempertahankan path `/api`, sesuai route FastAPI (`/api/health`, `/api/projects`, dan `/api/contact`). Frontend menggunakan URL relatif `/api`, jadi tidak perlu URL backend terpisah atau environment variable tambahan di Vercel. Untuk lokal, Vite meneruskan `/api` ke `http://localhost:8000`.
 
-### 2. Deploy frontend ke Vercel
-
-Impor repo ke Vercel dengan **Root Directory** tetap di root repo. `vercel.json` menjalankan instalasi/build dalam folder `frontend`, menerbitkan `frontend/dist`, dan menyediakan fallback SPA untuk Vue Router.
-
-Atur Environment Variable Vercel **sebelum build**:
+Jika mengubah URL API melalui environment variable, atur sebelum build:
 
 ```text
-VITE_API_BASE_URL=https://<domain-backend>/api
+VITE_API_BASE_URL=/api
 ```
 
-Redeploy setelah mengubah variable. Nilai berawalan `VITE_` dimasukkan ke bundle browser dan harus dianggap publik; simpan token, kredensial database, maupun secret lain hanya di environment backend. Pastikan origin deployment Vercel yang tepat juga dimasukkan dalam `ALLOWED_ORIGINS` backend.
-
-Frontend dan API adalah dua host terpisah: Vercel menyajikan aset Vue, sedangkan FastAPI melayani `/api/*` pada domain backend. `vercel.json` tidak menjalankan FastAPI dan URL backend tidak boleh berupa placeholder saat production.
+Tidak ada binding antar-service saat ini: frontend memanggil path API publik dari browser, sedangkan backend tidak memanggil frontend. Request `/api` dan halaman frontend berasal dari domain yang sama sehingga tidak memerlukan konfigurasi CORS untuk alur ini. Nilai `VITE_*` masuk ke bundle browser dan harus dianggap publik; simpan token, kredensial database, maupun secret lain hanya di environment backend.
 
 ## Peningkatan berikutnya
 
